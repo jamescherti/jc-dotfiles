@@ -70,6 +70,7 @@ LIST_FILES=(
   .dosbox
   .elodie
   .ipython
+  .gnupg
 )
 
 run() {
