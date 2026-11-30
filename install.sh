@@ -70,12 +70,35 @@ LIST_FILES=(
   .dosbox
   .elodie
   .ipython
-  .gnupg
 )
 
 run() {
   echo "[RUN]" "$@"
   "$@"
+}
+
+config_gpg() {
+  chmod 700 "$HOME/.gnupg/"
+  mkdir -p "$HOME/.ssh"
+  chmod 700 "$HOME/.ssh/"
+
+  # ln -sf ~/.git
+  # removed -u
+  cp -v "$SCRIPT_DIR/.gpg-agent.conf" ~/.gnupg/gpg-agent.conf
+  cp -v "$SCRIPT_DIR/.gpg.conf" ~/.gnupg/gpg.conf
+
+  local pinentry_bin
+  if [[ $XDG_CURRENT_DESKTOP = GNOME ]] \
+    && pinentry_bin=$(type -P pinentry-gnome3) &>/dev/null; then
+    echo "pinentry-program ${pinentry_bin}" >>~/.gnupg/gpg-agent.conf
+  elif [[ $OSTYPE =~ linux ]] && pinentry_bin=$(type -P pinentry-tty); then
+    echo "pinentry-program $pinentry_bin" >>~/.gnupg/gpg-agent.conf
+  elif [[ $OSTYPE =~ linux ]] && pinentry_bin=$(type -P pinentry-curses); then
+    # Linux specific. I added this condition because pinentry-curses does not
+    # work on macOS.
+    echo "pinentry-program $pinentry_bin" >>~/.gnupg/gpg-agent.conf
+  fi
+
 }
 
 main() {
@@ -201,6 +224,8 @@ main() {
 
   # Pathaction
   cp -uv "$SCRIPT_DIR/.default_pathaction.yaml" "$HOME/.pathaction.yaml"
+
+  config_gpg
 
   echo "Success."
 }
