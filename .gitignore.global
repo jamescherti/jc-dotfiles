@@ -67,8 +67,7 @@ dist/
 *.egg-info/
 
 # Environment
-.cecli*
-.aider*
+.cecli/
 .DS_Store
 
 # Bash
