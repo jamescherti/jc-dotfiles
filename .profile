@@ -67,8 +67,8 @@ _jc_add_local_path() {
   export MANPATH="$1/share/man:$MANPATH"
   export INFOPATH="$1/share/info:$INFOPATH"
   export LD_LIBRARY_PATH="$1/lib64:$1/lib:$LD_LIBRARY_PATH"
-  export C_INCLUDE_PATH="$1/include:$LD_LIBRARY_PATH"
-  export CPLUS_INCLUDE_PATH="$1/include:$LD_LIBRARY_PATH"
+  export C_INCLUDE_PATH="$1/include:$C_INCLUDE_PATH"
+  export CPLUS_INCLUDE_PATH="$1/include:$CPLUS_INCLUDE_PATH"
 }
 
 append_path '/usr/local/sbin'
@@ -100,7 +100,7 @@ export PATH
 # Unset GLOBSORT, before anything else is sourced This variable will be part of
 # bash => 5.3 The rationale is that the user should always be able to expect
 # that the snippets be processed in a deterministic order.
-unset -v GLOBSORT
+unset GLOBSORT
 
 # Unload _jc_add_local_path
 # unset -f append_path
@@ -268,7 +268,7 @@ fi
 # shellcheck disable=SC2120
 _jc_ncpu() {
   if [ $# -gt 0 ] || [ -z "$_JC_NCPU" ]; then
-    if ! [ -z "$_JC_NCPU_SCRIPT" ]; then
+    if [ -n "$_JC_NCPU_SCRIPT" ]; then
       # shellcheck disable=SC1090
       _JC_NCPU=$(command "$_JC_NCPU_SCRIPT" "$@")
     else
@@ -384,7 +384,7 @@ export PIP_DOWNLOAD_CACHE="$HOME/.cache/python_cache_pip_download"
 #-------------------------------------------------------------------------------
 if [ -z "$OS_ID" ]; then
   OS_ID=unknown
-  if command -v osid &>/dev/null; then
+  if command -v osid >/dev/null 2>&1; then
     OS_ID=$(osid)
   fi
 

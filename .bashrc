@@ -49,6 +49,10 @@ if [[ -r ~/.profile && -z "$_JC_PROFILE_SOURCING_BASHRC" ]]; then
   source ~/.profile
 fi
 
+# Ensure _JC_NCPU has a sane default even if .profile was not sourced, so the
+# rg/fd/make aliases below never receive an empty --threads/-j value.
+: "${_JC_NCPU:=1}"
+
 #-------------------------------------------------------------------------------
 # GLOBAL VARIABLES
 #-------------------------------------------------------------------------------
@@ -670,8 +674,8 @@ _jc_better_cd() {
   # || true to skip "Permission denied" when the directory is read-only.
 
   local run_popd=0
-  if ! pushd . >/dev/null; then
-    run_popd=0
+  if pushd . >/dev/null; then
+    run_popd=1
   fi
 
   # Use -- to ensure path is not interpreted as a flag
@@ -1115,7 +1119,7 @@ if [[ $EUID -ne 0 ]] && [[ $JC_TRASH_CLI -ne 0 ]] \
 
     echo
     total_files_size=$((total_files_size / 1024))
-    echo "Size: $total_files_size Mb"
+    echo "Size: $total_files_size MB"
     echo "Number of files: $total_files"
 
     return 0
@@ -1127,7 +1131,7 @@ if [[ $EUID -ne 0 ]] && [[ $JC_TRASH_CLI -ne 0 ]] \
       return 1
     fi
 
-    # local item
+    local item
     local num_files=0
     for item in "$@"; do
       if [[ $item =~ ^- ]]; then
@@ -1157,7 +1161,7 @@ if [[ $EUID -ne 0 ]] && [[ $JC_TRASH_CLI -ne 0 ]] \
       total_trash_size=$((total_trash_size / 1024 / 1024))
       if [[ $total_trash_size -gt 0 ]]; then
         echo
-        echo "(Trash size: $total_trash_size Mb)"
+        echo "(Trash size: $total_trash_size MB)"
       fi
     fi
 
