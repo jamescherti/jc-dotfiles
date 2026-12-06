@@ -366,7 +366,7 @@ ff = only
 
 [push]
 # This configuration automatically pushes the current branch, which helps
-# prevent the error: “fatal: The current branch BRANCH has no upstream branch.”
+# prevent the error: 'fatal: The current branch BRANCH has no upstream branch.'
 # When this setting is in place, Git will push the current branch to the remote,
 # assuming the branch has an upstream set.
 default = current
