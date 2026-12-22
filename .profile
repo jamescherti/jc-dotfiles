@@ -379,6 +379,9 @@ export MYPY_CACHE_DIR="$HOME/.cache/python_cache_mypy"
 export PYTHON_EGG_CACHE="$HOME/.cache/python_cache_egg"
 export PIP_DOWNLOAD_CACHE="$HOME/.cache/python_cache_pip_download"
 
+# Upstream snakeoil WeakInstMeta deprecation noise from third-party imports.
+export PYTHONWARNINGS='ignore:WeakInstMeta has been replaced:DeprecationWarning:snakeoil' pytest
+
 #-------------------------------------------------------------------------------
 # MISC
 #-------------------------------------------------------------------------------
