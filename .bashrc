@@ -287,7 +287,18 @@ alias fdd="fd --type d"
 alias fdq='fd --quiet'
 
 alias gitroot='cd "$(command git rev-parse --show-toplevel)"'
-alias gt=gitroot
+
+_projectroot() {
+  local dir
+
+  if dir=$(projectroot) && [[ -d "$dir" ]]; then
+    cd "$dir" || return 1
+  else
+    return 1
+  fi
+}
+
+alias gt=_projectroot
 alias gd="git diff HEAD"
 alias gl="git log"
 alias gp="git push"
